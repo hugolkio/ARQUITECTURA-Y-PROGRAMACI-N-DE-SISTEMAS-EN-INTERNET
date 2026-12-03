@@ -3,7 +3,7 @@ import { changeLibros, libros } from "../data/libros.data.js";
 import type { LibroT } from "../models/libros.model.js";
 
 
-const findLibro = (id: number, res: Response) => {
+const findLibro = (id: number, res: Response) => { //busca un libro por id, recorre la lista y devuelve el primer libro cuyo id coincide
 
     const libro = libros.find(x => x.id === id);
 
@@ -30,7 +30,7 @@ export const getLibros = (
     req: Request,
     res: Response
 ) => {
-    res.json(libros);
+    res.json(libros); //responde con la lista completa en JSON
 }
 
 export const getLibroWithID = (
@@ -42,7 +42,7 @@ export const getLibroWithID = (
     const libro = findLibro(id, res);
 
     if (libro) {
-        res.json(libro);
+        res.json(libro); //aquí simplemente no se hace nada más, si existe, se envía.
     }
 }
 
@@ -80,8 +80,8 @@ export const createLibro = (
         return
     }
 
-    const nuevoLibro: LibroT = {
-        id: libros.length > 0 ? Math.max(...libros.map(x => x.id)) + 1 : 1,
+    const nuevoLibro: LibroT = { //Construye el libro nuevo
+        id: libros.length > 0 ? Math.max(...libros.map(x => x.id)) + 1 : 1, //si hay libros, el id es el mayor id existente + 1; si no hay ninguno, es 1.Convierte la lista de libros en una lista solo de ids.
         titulo: titulo.trim(),
         autor: autor.trim(),
         año,
@@ -207,7 +207,7 @@ export const changeLibro = (
         año: año !== undefined ? año : libro.año
     }
 
-    changeLibros(libros.map(x => x.id === id ? libroActualizado : x));
+    changeLibros(libros.map(x => x.id === id ? libroActualizado : x)); //map crea una lista nueva recorriendo la antigua
 
     res.json({
         message: "Libro actualizado",
